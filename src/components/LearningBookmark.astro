@@ -1,49 +1,32 @@
 ---
-interface Props {
-  title: string;
-  url: string;
-  meta: string;
-  icon: string;
-  featured?: boolean;
-}
+import type { LearningResource } from "../data/learning";
 
-const { title, url, meta, icon, featured = false } = Astro.props;
-const icons: Record<string, string> = {
-  "video": "M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 17V7A1.5 1.5 0 0 1 4 5.5ZM10 9l5 3-5 3V9Z",
-  "article": "M6 3.5h8l4 4V20.5H6V3.5Z M14 3.5v4H18 M9 11h6 M9 14h6 M9 17h4",
-  "course": "M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z M6 10v5c3.7 2.4 8.3 2.4 12 0v-5 M21 9v6",
-  "book": "M12 6.5C9.5 4.5 6.5 4 3.5 4.8V19c3-.8 6-.3 8.5 1.7 2.5-2 5.5-2.5 8.5-1.7V4.8c-3-.8-6-.3-8.5 1.7Zm0 0v14.2",
-  "pdf": "M6 3.5h8l4 4V20.5H6V3.5Z M14 3.5v4H18 M8.5 15.5h7 M8.5 12.5h7"
-};
+type Props = LearningResource;
+const { title, source, format, url } = Astro.props;
 ---
 
-<a class:list={["bookmark", { featured }]} href={url} target="_blank" rel="noopener noreferrer">
-  <span class="bookmark-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d={icons[icon] ?? icons.article} />
-    </svg>
-  </span>
-  <span class="bookmark-copy">
+<a class="bookmark" href={url} target="_blank" rel="noopener noreferrer">
+  <span>
     <span class="bookmark-title">{title}</span>
-    <span class="bookmark-meta">{meta}</span>
+    <span class="bookmark-meta meta">{source} · {format}</span>
   </span>
-  <span class="bookmark-arrow" aria-hidden="true">↗</span>
+  <span class="bookmark-arrow external-arrow" aria-hidden="true">↑</span>
 </a>
 
 <style>
   .bookmark {
-    display: flex;
-    min-width: 0;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
     gap: var(--space-3);
     height: 100%;
-    padding: var(--space-4);
+    min-width: 0;
+    padding: var(--space-3) var(--space-4);
     border: var(--border);
     border-radius: var(--radius-card);
     background: var(--color-surface);
     color: var(--color-text);
     text-decoration: none;
-    transition: border-color 120ms ease, background-color 120ms ease;
   }
 
   .bookmark:hover {
@@ -51,38 +34,9 @@ const icons: Record<string, string> = {
     background: var(--color-background);
   }
 
-  .bookmark:hover .bookmark-title {
-    color: var(--color-link-hover);
-  }
-
-  .bookmark-icon {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: 2.125rem;
-    height: 2.125rem;
-    color: var(--color-muted-strong);
-    background: var(--color-background);
-    border: var(--border);
-    border-radius: var(--radius);
-  }
-
-  .bookmark-icon svg {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-
-  .bookmark-copy {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-
   .bookmark-title {
     display: block;
+    color: var(--color-text);
     font-size: var(--text-body);
     font-weight: var(--weight-semibold);
     line-height: var(--leading-snug);
@@ -92,50 +46,18 @@ const icons: Record<string, string> = {
 
   .bookmark-meta {
     display: block;
-    color: var(--color-muted);
-    font-size: var(--text-small);
-    line-height: var(--leading-snug);
+    margin-top: var(--space-1);
     overflow-wrap: anywhere;
   }
 
   .bookmark-arrow {
-    flex: 0 0 auto;
-    color: var(--color-muted);
-    font-size: var(--text-small);
+    color: var(--color-link);
     line-height: var(--leading-snug);
-    margin-left: auto;
+    font-size: var(--text-body);
   }
 
+  .bookmark:hover .bookmark-title,
   .bookmark:hover .bookmark-arrow {
     color: var(--color-link-hover);
-  }
-
-  .bookmark.featured {
-    min-height: 7.25rem;
-    padding: var(--space-5);
-    flex-direction: column;
-    align-items: flex-start;
-    position: relative;
-    gap: var(--space-3);
-  }
-
-  .bookmark.featured .bookmark-arrow {
-    position: absolute;
-    top: var(--space-5);
-    right: var(--space-5);
-  }
-
-  .bookmark.featured .bookmark-title {
-    font-size: var(--text-title);
-  }
-
-  .bookmark.featured .bookmark-icon {
-    width: 2.375rem;
-    height: 2.375rem;
-  }
-
-  .bookmark.featured .bookmark-icon svg {
-    width: 1.25rem;
-    height: 1.25rem;
   }
 </style>
