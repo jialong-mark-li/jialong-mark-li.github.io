@@ -2,147 +2,7 @@
 import PageHeading from "../../components/PageHeading.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import LearningBookmark from "../../components/LearningBookmark.astro";
-
-const frontiers = [
-  {
-    "title": "Umar Jamil",
-    "meta": "Paper walkthroughs · PyTorch",
-    "icon": "video",
-    "url": "https://umarjamil.org/videos/"
-  },
-  {
-    "title": "Lil'Log",
-    "meta": "Lilian Weng · Research surveys",
-    "icon": "article",
-    "url": "https://lilianweng.github.io/"
-  },
-  {
-    "title": "Scientific Spaces",
-    "meta": "Jianlin Su · Unofficial index (Chinese)",
-    "icon": "article",
-    "url": "https://caojiaolong.github.io/spaces-index/"
-  },
-  {
-    "title": "UIUC CS 542 — Statistical Reinforcement Learning",
-    "meta": "Nan Jiang · Course notes",
-    "icon": "course",
-    "url": "https://nanjiang.cs.illinois.edu/cs542/"
-  },
-  {
-    "title": "Discrete Choice Methods with Simulation",
-    "meta": "Kenneth Train · Textbook",
-    "icon": "book",
-    "url": "https://eml.berkeley.edu/books/choice2.html"
-  }
-];
-
-const foundations = [
-  {
-    "title": "Linear Algebra Review",
-    "meta": "Stanford CS229 · PDF notes",
-    "icon": "pdf",
-    "url": "https://cs229.stanford.edu/section/cs229-linalg.pdf"
-  },
-  {
-    "title": "Mathematical Statistics",
-    "meta": "STAT 510 · Course notes",
-    "icon": "course",
-    "url": "https://stat510.org/"
-  },
-  {
-    "title": "STAT 510 — Video Lectures",
-    "meta": "David Dalpiaz · Videos",
-    "icon": "video",
-    "url": "https://www.youtube.com/watch?v=uh8zeeYj2Us&list=PLBgxzZMu3GpPDtC282Q1bBCEKaG7n1Uc_"
-  },
-  {
-    "title": "Introduction to Statistical Inference",
-    "meta": "Stanford STATS 200 · Lectures",
-    "icon": "course",
-    "url": "https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/lectures.html"
-  },
-  {
-    "title": "CMU 36-309/749",
-    "meta": "Statistics for Social Science · Course",
-    "icon": "course",
-    "url": "https://www.stat.cmu.edu/~hseltman/309/"
-  },
-  {
-    "title": "10 Fundamental Theorems for Econometrics",
-    "meta": "Thomas S. Robinson · Online book",
-    "icon": "book",
-    "url": "https://bookdown.org/ts_robinson1994/10EconometricTheorems/"
-  },
-  {
-    "title": "Statistical Rethinking (2026)",
-    "meta": "Richard McElreath · Course materials",
-    "icon": "book",
-    "url": "https://github.com/rmcelreath/stat_rethinking_2026"
-  },
-  {
-    "title": "Machine Learning",
-    "meta": "CMU 10-701 · PhD course",
-    "icon": "course",
-    "url": "https://www.cs.cmu.edu/~hchai2/courses/10701/"
-  },
-  {
-    "title": "Deep Learning for Computer Vision",
-    "meta": "Stanford CS231n · Course",
-    "icon": "course",
-    "url": "https://cs231n.stanford.edu/schedule.html"
-  },
-  {
-    "title": "NLP Course | For You",
-    "meta": "Lena Voita · Course & notebooks",
-    "icon": "course",
-    "url": "https://lena-voita.github.io/nlp_course.html"
-  },
-  {
-    "title": "Recommendation Systems",
-    "meta": "Shusen Wang · Video (Chinese)",
-    "icon": "video",
-    "url": "https://www.youtube.com/watch?v=nT_74f3E7c4"
-  }
-];
-
-const advice = [
-  {
-    "title": "Make It Work, Then Prove It Works: A Framework for Research",
-    "meta": "Vincent Sitzmann",
-    "icon": "article",
-    "url": "https://www.vincentsitzmann.com/blog/on_research/"
-  },
-  {
-    "title": "You and Your Research",
-    "meta": "Richard Hamming",
-    "icon": "article",
-    "url": "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html"
-  },
-  {
-    "title": "Principles of Effective Research",
-    "meta": "Michael Nielsen",
-    "icon": "article",
-    "url": "https://michaelnielsen.org/blog/principles-of-effective-research/"
-  },
-  {
-    "title": "Coming Up with Research Ideas",
-    "meta": "Marco Tulio Ribeiro",
-    "icon": "article",
-    "url": "https://medium.com/@marcotcr/coming-up-with-research-ideas-3032682e5852"
-  },
-  {
-    "title": "The Empiricism Gap in Computer Science",
-    "meta": "Manoel Horta Ribeiro",
-    "icon": "article",
-    "url": "https://doomscrollingbabel.manoel.xyz/p/the-empiricism-gap-in-computer-science"
-  },
-  {
-    "title": "Paper Checklist",
-    "meta": "Aaditya Ramdas · PDF",
-    "icon": "pdf",
-    "url": "https://www.stat.cmu.edu/~aramdas/checklists/aadi-paper-checklist.pdf"
-  }
-];
+import { frontiers, foundations, researchAdvice } from "../../data/learning";
 ---
 
 <BaseLayout
@@ -159,27 +19,32 @@ const advice = [
 
       <div class="material-group" aria-labelledby="frontiers-title">
         <h3 id="frontiers-title">Frontiers</h3>
-        <ul class="bookmark-grid frontier-grid">
-          {frontiers.map((resource, index) => (
-            <li><LearningBookmark {...resource} featured={index < 3} /></li>
+        <ul class="bookmark-grid">
+          {frontiers.map((resource) => (
+            <li><LearningBookmark {...resource} /></li>
           ))}
         </ul>
       </div>
 
       <div class="material-group" aria-labelledby="foundations-title">
         <h3 id="foundations-title">Foundations</h3>
-        <ul class="bookmark-grid">
-          {foundations.map((resource) => (
-            <li><LearningBookmark {...resource} /></li>
-          ))}
-        </ul>
+        {foundations.map((group) => (
+          <div class="foundation-group">
+            <h4>{group.title}</h4>
+            <ul class="bookmark-grid">
+              {group.resources.map((resource) => (
+                <li><LearningBookmark {...resource} /></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
 
     <section class="learning-section" aria-labelledby="advice-title">
       <h2 id="advice-title" class="section-title">Research Advice</h2>
       <ul class="bookmark-grid">
-        {advice.map((resource) => (
+        {researchAdvice.map((resource) => (
           <li><LearningBookmark {...resource} /></li>
         ))}
       </ul>
@@ -205,13 +70,27 @@ const advice = [
   .material-group h3 {
     font-size: var(--text-body);
     line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-normal);
+  }
+
+  .foundation-group {
+    margin-top: var(--space-4);
+  }
+
+  .foundation-group + .foundation-group {
+    margin-top: var(--space-5);
+  }
+
+  .foundation-group h4 {
+    font-size: var(--text-small);
+    color: var(--color-muted-strong);
+    line-height: var(--leading-snug);
+    font-weight: var(--weight-semibold);
   }
 
   .bookmark-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
+    gap: var(--space-2);
     margin: var(--space-3) 0 0;
     padding: 0;
     list-style: none;
@@ -221,36 +100,9 @@ const advice = [
     min-width: 0;
   }
 
-  .frontier-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .frontier-grid > li:nth-child(-n+3) {
-    grid-column: span 2;
-  }
-
-  .frontier-grid > li:nth-child(n+4) {
-    grid-column: span 3;
-  }
-
-  @media (max-width: 56rem) {
-    .frontier-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .frontier-grid > li:nth-child(n) {
-      grid-column: auto;
-    }
-  }
-
-  @media (max-width: 35rem) {
-    .bookmark-grid,
-    .frontier-grid {
+  @media (max-width: 47.5rem) {
+    .bookmark-grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .material-group + .material-group {
-      margin-top: var(--space-6);
     }
   }
 </style>
