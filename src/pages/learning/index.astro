@@ -9,7 +9,7 @@ import { frontiers, foundations, researchAdvice } from "../../data/learning";
   title="Learning · Jialong (Mark) Li"
   description="Learning materials and research advice curated by Jialong (Mark) Li."
 >
-  <main id="main-content" class="page shell learning-page">
+  <main id="main-content" class="page shell card-page learning-page">
     <PageHeading title="Learning" description="Selected learning materials and research advice." />
 
     <section class="learning-section" aria-labelledby="materials-title">
@@ -17,7 +17,7 @@ import { frontiers, foundations, researchAdvice } from "../../data/learning";
 
       <div class="material-group" aria-labelledby="frontiers-title">
         <h3 id="frontiers-title">Frontiers</h3>
-        <ul class="entry-list learning-list">
+        <ul class="entry-list card-list learning-list">
           {frontiers.map((resource) => (
             <li><LearningBookmark {...resource} /></li>
           ))}
@@ -29,7 +29,7 @@ import { frontiers, foundations, researchAdvice } from "../../data/learning";
         {foundations.map((group) => (
           <div class="foundation-group">
             <h4>{group.title}</h4>
-            <ul class="entry-list learning-list">
+            <ul class="entry-list card-list learning-list">
               {group.resources.map((resource) => (
                 <li><LearningBookmark {...resource} /></li>
               ))}
@@ -41,7 +41,7 @@ import { frontiers, foundations, researchAdvice } from "../../data/learning";
 
     <section class="learning-section" aria-labelledby="advice-title">
       <h2 id="advice-title" class="section-title">Research Advice</h2>
-      <ul class="entry-list learning-list">
+      <ul class="entry-list card-list learning-list">
         {researchAdvice.map((resource) => (
           <li><LearningBookmark {...resource} /></li>
         ))}
@@ -84,10 +84,18 @@ import { frontiers, foundations, researchAdvice } from "../../data/learning";
   }
 
   .learning-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
     margin-top: var(--space-3);
   }
 
   .learning-list > li {
-    border-bottom: var(--border);
+    min-width: 0;
+  }
+
+  @media (max-width: 47.5rem) {
+    .learning-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

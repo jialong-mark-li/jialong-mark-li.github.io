@@ -5,9 +5,9 @@ type Props = LearningResource;
 const { title, source, format, url } = Astro.props;
 ---
 
-<a class="bookmark" href={url} target="_blank" rel="noopener noreferrer">
+<a class="bookmark content-card" href={url} target="_blank" rel="noopener noreferrer">
   <span>
-    <span class="bookmark-title">{title}</span>
+    <span class="bookmark-title card-title">{title}</span>
     <span class="bookmark-meta meta">{source} · {format}</span>
   </span>
   <span class="bookmark-arrow external-arrow" aria-hidden="true">↑</span>
@@ -17,10 +17,11 @@ const { title, source, format, url } = Astro.props;
   .bookmark {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    align-items: start;
+    height: 100%;
     gap: var(--space-4);
     min-width: 0;
-    padding: var(--space-3) 0;
+    padding: var(--space-3) var(--space-4);
     color: var(--color-text);
     text-decoration: none;
   }
@@ -28,7 +29,6 @@ const { title, source, format, url } = Astro.props;
   .bookmark-title {
     display: block;
     font-size: var(--text-body);
-    font-weight: var(--weight-semibold);
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-tight);
     overflow-wrap: anywhere;
@@ -41,13 +41,18 @@ const { title, source, format, url } = Astro.props;
   }
 
   .bookmark-arrow {
-    color: var(--color-link);
+    color: var(--color-card-arrow);
     line-height: var(--leading-snug);
     font-size: var(--text-body);
   }
 
-  .bookmark:hover .bookmark-title,
-  .bookmark:hover .bookmark-arrow {
+  .bookmark:is(:hover, :focus-visible) {
+    border-color: var(--color-card-border-hover);
+    background: var(--color-background);
+  }
+
+  .bookmark:is(:hover, :focus-visible) .bookmark-title,
+  .bookmark:is(:hover, :focus-visible) .bookmark-arrow {
     color: var(--color-link-hover);
   }
 </style>

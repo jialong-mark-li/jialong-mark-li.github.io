@@ -11,8 +11,8 @@ const visibleLinks = project.data.kind === "paper" ? links.slice(0, 1) : links;
 const selfName = "Jialong Li";
 ---
 
-<article class="entry" data-tone={project.data.tone} data-kind={project.data.kind}>
-  <h3>{title}</h3>
+<article class="entry content-card" data-tone={project.data.tone} data-kind={project.data.kind}>
+  <h3 class="card-title">{title}</h3>
   {authors.length > 0 && (
     <p class="authors meta">
       {authors.map((author, index) => (
@@ -62,11 +62,6 @@ const selfName = "Jialong Li";
 </article>
 
 <style>
-  .entry {
-    padding: var(--space-6) 0;
-    border-top: var(--border);
-  }
-
   .entry-meta {
     margin-top: var(--space-2);
   }
@@ -94,6 +89,10 @@ const selfName = "Jialong Li";
 
   .summary {
     margin: var(--space-3) 0 0;
+  }
+
+  .summary strong {
+    font-weight: var(--weight-regular);
   }
 
   .links {
