@@ -1,0 +1,58 @@
+---
+import type { LearningResource } from "../data/learning";
+
+type Props = LearningResource;
+const { title, source, format, url } = Astro.props;
+---
+
+<a class="bookmark content-card" href={url} target="_blank" rel="noopener noreferrer">
+  <span>
+    <span class="bookmark-title card-title">{title}</span>
+    <span class="bookmark-meta meta">{source} · {format}</span>
+  </span>
+  <span class="bookmark-arrow external-arrow" aria-hidden="true">↑</span>
+</a>
+
+<style>
+  .bookmark {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    height: 100%;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .bookmark-title {
+    display: block;
+    font-size: var(--text-body);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .bookmark-meta {
+    display: block;
+    margin-top: var(--space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .bookmark-arrow {
+    color: var(--color-card-arrow);
+    line-height: var(--leading-snug);
+    font-size: var(--text-body);
+  }
+
+  .bookmark:is(:hover, :focus-visible) {
+    border-color: var(--color-card-border-hover);
+    background: var(--color-background);
+  }
+
+  .bookmark:is(:hover, :focus-visible) .bookmark-title,
+  .bookmark:is(:hover, :focus-visible) .bookmark-arrow {
+    color: var(--color-link-hover);
+  }
+</style>

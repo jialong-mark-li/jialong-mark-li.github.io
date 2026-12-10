@@ -1,0 +1,101 @@
+---
+import PageHeading from "../../components/PageHeading.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LearningBookmark from "../../components/LearningBookmark.astro";
+import { frontiers, foundations, researchAdvice } from "../../data/learning";
+---
+
+<BaseLayout
+  title="Learning · Jialong (Mark) Li"
+  description="Learning materials and research advice curated by Jialong (Mark) Li."
+>
+  <main id="main-content" class="page shell card-page learning-page">
+    <PageHeading title="Learning" description="Selected learning materials and research advice." />
+
+    <section class="learning-section" aria-labelledby="materials-title">
+      <h2 id="materials-title" class="section-title">Learning Materials</h2>
+
+      <div class="material-group" aria-labelledby="frontiers-title">
+        <h3 id="frontiers-title">Frontiers</h3>
+        <ul class="entry-list card-list learning-list">
+          {frontiers.map((resource) => (
+            <li><LearningBookmark {...resource} /></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="material-group" aria-labelledby="foundations-title">
+        <h3 id="foundations-title">Foundations</h3>
+        {foundations.map((group) => (
+          <div class="foundation-group">
+            <h4>{group.title}</h4>
+            <ul class="entry-list card-list learning-list">
+              {group.resources.map((resource) => (
+                <li><LearningBookmark {...resource} /></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="learning-section" aria-labelledby="advice-title">
+      <h2 id="advice-title" class="section-title">Research Advice</h2>
+      <ul class="entry-list card-list learning-list">
+        {researchAdvice.map((resource) => (
+          <li><LearningBookmark {...resource} /></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .learning-section + .learning-section {
+    margin-top: var(--space-section);
+  }
+
+  .material-group {
+    margin-top: var(--space-5);
+  }
+
+  .material-group + .material-group {
+    margin-top: var(--space-7);
+  }
+
+  .material-group h3 {
+    font-size: var(--text-body);
+    line-height: var(--leading-snug);
+  }
+
+  .foundation-group {
+    margin-top: var(--space-4);
+  }
+
+  .foundation-group + .foundation-group {
+    margin-top: var(--space-5);
+  }
+
+  .foundation-group h4 {
+    font-size: var(--text-small);
+    color: var(--color-muted-strong);
+    line-height: var(--leading-snug);
+    font-weight: var(--weight-semibold);
+  }
+
+  .learning-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .learning-list > li {
+    min-width: 0;
+  }
+
+  @media (max-width: 47.5rem) {
+    .learning-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

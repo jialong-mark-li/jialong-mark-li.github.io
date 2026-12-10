@@ -17,7 +17,7 @@ const projects = entries.filter((entry) => entry.data.kind === "project");
   title="Research · Jialong (Mark) Li"
   description="Papers and ongoing research by Jialong (Mark) Li."
 >
-  <main id="main-content" class="page shell research-page">
+  <main id="main-content" class="page shell card-page research-page">
     <PageHeading
       title="Research"
       description="Papers and research projects."
@@ -27,7 +27,7 @@ const projects = entries.filter((entry) => entry.data.kind === "project");
       <div class="group-heading">
         <h2 id="accepted-title">Accepted</h2>
       </div>
-      <div class="research-list">
+      <div class="card-list">
         {acceptedPapers.map((paper) => <ProjectCard project={paper} />)}
       </div>
     </section>
@@ -36,7 +36,7 @@ const projects = entries.filter((entry) => entry.data.kind === "project");
       <div class="group-heading">
         <h2 id="under-review-title">Under review</h2>
       </div>
-      <div class="research-list">
+      <div class="card-list">
         {papersUnderReview.map((paper) => <ProjectCard project={paper} />)}
       </div>
     </section>
@@ -45,7 +45,7 @@ const projects = entries.filter((entry) => entry.data.kind === "project");
       <div class="group-heading">
         <h2 id="projects-title">Research projects</h2>
       </div>
-      <div class="research-list">
+      <div class="card-list">
         {
           projects.map((project) => <ProjectCard project={project} />)
         }
@@ -67,9 +67,5 @@ const projects = entries.filter((entry) => entry.data.kind === "project");
     font-size: var(--text-title);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-snug);
-  }
-
-  .research-list {
-    border-bottom: var(--border);
   }
 </style>

@@ -1,6 +1,11 @@
 :root {
   --color-background: #ffffff;
   --color-surface: #fbfbfd;
+  --color-card-surface: #fcfcfd;
+  --color-card-border: #e9eaec;
+  --color-card-border-hover: #c7cbd0;
+  --color-card-title: #282b2e;
+  --color-card-arrow: #73787f;
   --color-text: #1c1c1e;
   --color-muted: #636366;
   --color-muted-strong: #48484a;
@@ -19,6 +24,7 @@
   --text-small: 0.875rem;
 
   --weight-regular: 400;
+  --weight-medium: 500;
   --weight-semibold: 600;
   --leading-tight: 1.25;
   --leading-snug: 1.45;
