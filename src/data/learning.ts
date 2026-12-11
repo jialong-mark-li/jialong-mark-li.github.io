@@ -128,47 +128,62 @@ export const foundations: LearningGroup[] = [
   }
 ];
 
-export const researchAdvice: LearningResource[] = [
+export const researchAdvice: LearningGroup[] = [
   {
-    "title": "Make It Work, Then Prove It Works: A Framework for Research",
-    "source": "Vincent Sitzmann",
-    "format": "Essay",
-    "url": "https://www.vincentsitzmann.com/blog/on_research/"
+    "title": "Choosing Problems",
+    "resources": [
+      {
+        "title": "You and Your Research",
+        "source": "Richard Hamming",
+        "format": "Essay",
+        "url": "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html"
+      },
+      {
+        "title": "Principles of Effective Research",
+        "source": "Michael Nielsen",
+        "format": "Essay",
+        "url": "https://michaelnielsen.org/blog/principles-of-effective-research/"
+      },
+      {
+        "title": "Coming Up with Research Ideas",
+        "source": "Marco Tulio Ribeiro",
+        "format": "Essay",
+        "url": "https://medium.com/@marcotcr/coming-up-with-research-ideas-3032682e5852"
+      }
+    ]
   },
   {
-    "title": "You and Your Research",
-    "source": "Richard Hamming",
-    "format": "Essay",
-    "url": "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html"
+    "title": "Developing Projects",
+    "resources": [
+      {
+        "title": "Make It Work, Then Prove It Works: A Framework for Research",
+        "source": "Vincent Sitzmann",
+        "format": "Essay",
+        "url": "https://www.vincentsitzmann.com/blog/on_research/"
+      },
+      {
+        "title": "The Empiricism Gap in Computer Science",
+        "source": "Manoel Horta Ribeiro",
+        "format": "Essay",
+        "url": "https://doomscrollingbabel.manoel.xyz/p/the-empiricism-gap-in-computer-science"
+      }
+    ]
   },
   {
-    "title": "Principles of Effective Research",
-    "source": "Michael Nielsen",
-    "format": "Essay",
-    "url": "https://michaelnielsen.org/blog/principles-of-effective-research/"
-  },
-  {
-    "title": "Coming Up with Research Ideas",
-    "source": "Marco Tulio Ribeiro",
-    "format": "Essay",
-    "url": "https://medium.com/@marcotcr/coming-up-with-research-ideas-3032682e5852"
-  },
-  {
-    "title": "The Empiricism Gap in Computer Science",
-    "source": "Manoel Horta Ribeiro",
-    "format": "Essay",
-    "url": "https://doomscrollingbabel.manoel.xyz/p/the-empiricism-gap-in-computer-science"
-  },
-  {
-    "title": "Paper Checklist",
-    "source": "Aaditya Ramdas",
-    "format": "PDF",
-    "url": "https://www.stat.cmu.edu/~aramdas/checklists/aadi-paper-checklist.pdf"
-  },
-  {
-    "title": "Behind the Scenes of Paper Writing",
-    "source": "Sophie Wang",
-    "format": "Essay",
-    "url": "https://www.sophielwang.com/blog/paper-writing"
+    "title": "Writing Papers",
+    "resources": [
+      {
+        "title": "Behind the Scenes of Paper Writing",
+        "source": "Sophie Wang",
+        "format": "Essay",
+        "url": "https://www.sophielwang.com/blog/paper-writing"
+      },
+      {
+        "title": "Paper Checklist",
+        "source": "Aaditya Ramdas",
+        "format": "PDF",
+        "url": "https://www.stat.cmu.edu/~aramdas/checklists/aadi-paper-checklist.pdf"
+      }
+    ]
   }
 ];
