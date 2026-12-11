@@ -41,11 +41,16 @@ import { frontiers, foundations, researchAdvice } from "../../data/learning";
 
     <section class="learning-section" aria-labelledby="advice-title">
       <h2 id="advice-title" class="section-title">Research Advice</h2>
-      <ul class="entry-list card-list learning-list">
-        {researchAdvice.map((resource) => (
-          <li><LearningBookmark {...resource} /></li>
-        ))}
-      </ul>
+      {researchAdvice.map((group) => (
+        <div class="material-group">
+          <h3>{group.title}</h3>
+          <ul class="entry-list card-list learning-list">
+            {group.resources.map((resource) => (
+              <li><LearningBookmark {...resource} /></li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   </main>
 </BaseLayout>
