@@ -164,5 +164,11 @@ export const researchAdvice: LearningResource[] = [
     "source": "Aaditya Ramdas",
     "format": "PDF",
     "url": "https://www.stat.cmu.edu/~aramdas/checklists/aadi-paper-checklist.pdf"
+  },
+  {
+    "title": "Behind the Scenes of Paper Writing",
+    "source": "Sophie Wang",
+    "format": "Essay",
+    "url": "https://www.sophielwang.com/blog/paper-writing"
   }
 ];
